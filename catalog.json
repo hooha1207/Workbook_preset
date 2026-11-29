@@ -511,12 +511,30 @@
       ]
     },
     {
+      "id": "bus_license",
+      "description": "",
+      "file_url": "Workbook_Public_Samples/버스운전자격증_올인원/버스운전자격증_올인원.html",
+      "cover_image_url": "Workbook_Public_Samples/버스운전자격증_올인원/cover.png",
+      "tags": [
+        "license"
+      ]
+    },
+    {
       "id": "korean_sign_language_001",
       "description": "3D 캐릭터의 수어 이미지·영상을 보고 지문자·지숫자·기초 어휘·수어 상식을 익히는 한국수어 문제집 (데모 20문항)",
       "file_url": "Workbook_Public_Samples/한국수어/한국수어_문제집.html",
       "cover_image_url": "Workbook_Public_Samples/한국수어/cover.png",
       "tags": [
         "sign language"
+      ]
+    },
+    {
+      "id": "ipa_hangul_table_001",
+      "description": "국립국어원 외래어 표기법 [표 1] 국제 음성 기호와 한글 대조표를 모두 담은 객관식 문제집 (76문항)",
+      "file_url": "Workbook_Public_Samples/국제음성기호/국제음성기호_문제집.html",
+      "cover_image_url": "Workbook_Public_Samples/국제음성기호/cover.png",
+      "tags": [
+        "language"
       ]
     }
   ]

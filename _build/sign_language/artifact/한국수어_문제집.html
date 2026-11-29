@@ -1,0 +1,324 @@
+<title>한국수어 문제집</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 상단 진행 바 + 왼쪽 수어 화면(정사각) / 오른쪽 문제·보기, 좁으면 위아래로 쌓음 */
+:root {
+  --bg: #e9eef5;
+  --surface: #f8fafc;
+  --ink: #1b2740;
+  --muted: #56647d;
+  --line: #c9d3e1;
+  --accent: #2f4fb4;
+  --accent-soft: #dfe6f7;
+  --mark: #e9a21b;
+  --good: #1f7a4d;
+  --good-soft: #dcefe4;
+  --bad: #b2372b;
+  --bad-soft: #f6e0dc;
+  --stage: #c9ccd1;
+  --f-display: "Do Hyeon", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --f-body: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111827; --surface: #1a2335; --ink: #e6ebf4; --muted: #9aa7bd; --line: #2e3a52;
+    --accent: #8ea7ff; --accent-soft: #24304d; --mark: #f0b43a;
+    --good: #6fd19c; --good-soft: #17352a; --bad: #ff8f80; --bad-soft: #3d1f1d; --stage: #2a3346;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111827; --surface: #1a2335; --ink: #e6ebf4; --muted: #9aa7bd; --line: #2e3a52;
+  --accent: #8ea7ff; --accent-soft: #24304d; --mark: #f0b43a;
+  --good: #6fd19c; --good-soft: #17352a; --bad: #ff8f80; --bad-soft: #3d1f1d; --stage: #2a3346;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+.score { font-family: var(--f-mono); font-size: 0.9rem; color: var(--muted); display: flex; gap: 14px; font-variant-numeric: tabular-nums; }
+.score b { color: var(--ink); font-weight: 500; }
+
+nav.sections { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 0.88rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  padding: 5px 12px; border-radius: 999px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip .cnt { font-family: var(--f-mono); font-size: 0.78rem; opacity: 0.7; margin-left: 4px; }
+
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dot {
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+  font-family: var(--f-mono); font-size: 0.75rem; color: var(--muted); cursor: pointer; padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.dot.good { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.dot.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.dot.cur { outline: 2px solid var(--accent); outline-offset: 1px; color: var(--ink); }
+.dot[hidden] { display: none; }
+
+main.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; overflow: hidden;
+}
+main.card.nomedia { grid-template-columns: minmax(0, 1fr); }
+.stage { background: var(--stage); display: flex; flex-direction: column; gap: 2px; align-items: stretch; justify-content: center; }
+.stage img { width: 100%; height: auto; display: block; aspect-ratio: 1 / 1; object-fit: cover; }
+.stage .cap { font-size: 0.8rem; color: var(--muted); padding: 6px 12px; background: var(--surface); }
+.pane { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
+.eyebrow .no { font-family: var(--f-mono); color: var(--muted); letter-spacing: 0; font-weight: 500; }
+h2.q { font-family: var(--f-body); font-weight: 600; font-size: 1.2rem; line-height: 1.45; margin: 0; text-wrap: balance; }
+h2.q strong { color: var(--accent); }
+
+.opts { display: grid; gap: 8px; }
+.opts.img { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opt {
+  font: inherit; text-align: left; display: flex; gap: 12px; align-items: center; width: 100%;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 10px 14px; cursor: pointer;
+}
+.opt .k { font-family: var(--f-mono); font-size: 0.82rem; width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--line); flex: none; color: var(--muted); }
+.opts.img .opt { flex-direction: column; align-items: stretch; padding: 8px; gap: 6px; }
+.opts.img .opt img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; display: block; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.right .k { border-color: var(--good); color: var(--good); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .k { border-color: var(--bad); color: var(--bad); }
+
+form.short { display: flex; gap: 8px; flex-wrap: wrap; }
+form.short input {
+  font: inherit; flex: 1 1 180px; min-width: 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink);
+}
+.btn {
+  font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--ink);
+  background: var(--ink); color: var(--bg); cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); font-weight: 500; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+.verdict { border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); }
+.verdict.good { background: var(--good-soft); border-color: var(--good); }
+.verdict.bad { background: var(--bad-soft); border-color: var(--bad); }
+.verdict .head { font-weight: 600; }
+.verdict.good .head { color: var(--good); }
+.verdict.bad .head { color: var(--bad); }
+.verdict p { margin: 0; }
+.verdict strong { font-weight: 600; }
+
+.nav { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 4px; }
+
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+
+footer.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; font-size: 0.86rem; color: var(--muted); }
+footer h3 { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--ink); margin: 0 0 6px; font-weight: 600; }
+footer table { border-collapse: collapse; font-size: 0.86rem; }
+footer td { padding: 2px 10px 2px 0; }
+footer td:first-child { font-family: var(--f-mono); color: var(--ink); }
+footer ul { margin: 0; padding-left: 18px; }
+footer p { margin: 0; }
+
+@media (max-width: 760px) {
+  main.card { grid-template-columns: minmax(0, 1fr); }
+  .pane { padding: 18px 16px 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opt, .chip, .dot { transition: border-color .15s, background-color .15s; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>한국수어 문제집</h1>
+      <p class="sub">3D 캐릭터의 수어를 보고 지문자·지숫자·어휘의 뜻을 맞혀 보세요. 데모 20문항</p>
+    </div>
+    <div class="score" aria-live="polite"><span>푼 문제 <b id="s-done">0</b>/20</span><span>맞힌 문제 <b id="s-good">0</b></span></div>
+  </header>
+
+  <nav class="sections" id="sections" aria-label="영역"></nav>
+  <div class="dots" id="dots" aria-label="문항 이동"></div>
+
+  <main class="card" id="card">
+    <div class="stage" id="stage"></div>
+    <section class="pane">
+      <div class="eyebrow"><span id="sec"></span><span class="no" id="no"></span></div>
+      <h2 class="q" id="q"></h2>
+      <div id="answer"></div>
+      <div id="verdict"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prev" type="button">← 이전</button>
+        <button class="btn ghost" id="reset" type="button">다시 풀기</button>
+        <button class="btn" id="next" type="button">다음 →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="notes">
+    <div>
+      <h3>손가락 번호</h3>
+      <p>한국수어사전은 지숫자를 기준으로 손가락에 번호를 붙입니다.</p>
+      <table><tbody>
+        <tr><td>1지</td><td>검지</td></tr><tr><td>2지</td><td>중지</td></tr><tr><td>3지</td><td>약지</td></tr>
+        <tr><td>4지</td><td>새끼손가락</td></tr><tr><td>5지</td><td>엄지</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3>방향 읽는 법</h3>
+      <ul>
+        <li><b>밖</b>: 보는 사람 쪽, <b>안</b>: 수어하는 사람 쪽</li>
+        <li><b>왼쪽·오른쪽</b>: 수어하는 사람 기준</li>
+        <li>화면 속 캐릭터는 마주 보고 있으므로 캐릭터의 오른손이 화면 왼쪽에 보입니다.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>출처</h3>
+      <p>동작은 국립국어원 한국수어사전의 수형 설명과 그림을 참고해 3D로 새로 만들었고, 해설은 직접 썼습니다. 법령은 「한국수화언어법」, 문법은 국립국어원 『한국수어 문법』(2021)을 따랐습니다. 데모 캐릭터는 MPFB(CC0) 에셋으로 만들었습니다.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"n": 1, "section": "지문자", "title": "지문자 읽기 ①", "media": ["jamo_g"], "question": "그림의 지문자는 어떤 자음인가요?", "explain": "검지와 엄지만 편 손을 손등이 상대 쪽으로 가게 세우고, 검지 끝을 아래로 향하게 하면 <strong>ㄱ</strong>입니다. 수어자 쪽에서 보면 엄지가 가로획, 검지가 세로획이 되어 글자 ㄱ의 모양과 같습니다.", "kind": "choice", "options": ["ㄴ", "ㄱ", "ㅈ", "ㅅ"], "correct": 1}, {"n": 2, "section": "지문자", "title": "지문자 읽기 ②", "media": ["jamo_n"], "question": "그림의 지문자는 어떤 자음인가요?", "explain": "손 모양은 ㄱ과 같이 검지와 엄지만 폅니다. 다만 검지 끝이 수어자의 왼쪽(보는 사람의 오른쪽)을 향하고 엄지가 위로 서서 <strong>ㄴ</strong> 모양이 됩니다. ㄱ과 ㄴ은 손 모양이 같고 <strong>방향</strong>만 다릅니다.", "kind": "choice", "options": ["ㄷ", "ㄹ", "ㄱ", "ㄴ"], "correct": 3}, {"n": 3, "section": "지문자", "title": "지문자 읽기 ③", "media": ["jamo_s"], "question": "그림의 지문자는 어떤 자음인가요?", "explain": "검지와 중지를 벌려 펴고, 손등이 상대 쪽을 향하게 하여 손끝을 아래로 내리면 <strong>ㅅ</strong>입니다. 같은 손 모양으로 손끝을 수어자의 왼쪽으로 향하면 ㄷ, 엄지까지 펴면 ㅈ이 됩니다.", "kind": "choice", "options": ["ㅛ", "ㅅ", "ㅈ", "ㄷ"], "correct": 1}, {"n": 4, "section": "지문자", "title": "지문자 읽기 ④", "media": ["jamo_ng"], "question": "그림의 지문자는 어떤 자음인가요?", "explain": "엄지와 검지 끝을 맞대어 동그라미를 만들고, 나머지 손가락은 펴서 손바닥이 상대 쪽을 향하게 세우면 <strong>ㅇ</strong>입니다. 동그라미 자체가 글자 ㅇ을 닮았습니다.", "kind": "choice", "options": ["ㅍ", "ㅇ", "ㅁ", "ㅎ"], "correct": 1}, {"n": 5, "section": "지문자", "title": "지문자 읽기 ⑤", "media": ["jamo_o"], "question": "그림의 지문자는 어떤 모음인가요?", "explain": "검지 하나만 펴서 위로 세우고 <strong>손등</strong>이 상대 쪽을 향하면 <strong>ㅗ</strong>입니다. 같은 검지를 손바닥이 상대 쪽을 향하게 세우면 ㅏ, 손등을 상대 쪽으로 한 채 아래로 향하면 ㅜ입니다.", "kind": "choice", "options": ["ㅜ", "ㅗ", "ㅓ", "ㅏ"], "correct": 1}, {"n": 6, "section": "지문자", "title": "지문자 읽기 ⑥", "media": ["jamo_i"], "question": "그림의 지문자는 어떤 모음인가요?", "explain": "<strong>새끼손가락</strong>만 펴서 위로 세우고 손바닥이 상대 쪽을 향하면 <strong>ㅣ</strong>입니다. 검지와 새끼손가락을 함께 펴면 ㅐ가 됩니다(ㅏ에 ㅣ를 더한 모양).", "kind": "choice", "options": ["ㅐ", "ㅏ", "ㅡ", "ㅣ"], "correct": 3}, {"n": 7, "section": "지문자", "title": "지문자 고르기", "media": [], "question": "모음 <strong>ㅜ</strong>를 나타낸 그림은 어느 것인가요?", "explain": "ㅜ는 검지 하나를 펴서 손등이 상대 쪽을 향하게 하고 손끝을 <strong>아래</strong>로 내립니다. 검지가 위로 서 있으면 ㅏ(손바닥이 상대 쪽) 또는 ㅗ(손등이 상대 쪽), 새끼손가락이 서 있으면 ㅣ입니다.", "kind": "image_choice", "options": ["jamo_o", "jamo_u", "jamo_a", "jamo_i"], "correct": 1}, {"n": 8, "section": "지문자", "title": "무엇이 다를까?", "media": ["jamo_d", "jamo_s"], "question": "위(ㄷ)와 아래(ㅅ) 지문자는 손 모양이 같습니다. 두 지문자를 구분하는 요소는 무엇인가요?", "explain": "ㄷ과 ㅅ은 모두 검지와 중지를 벌려 편 같은 손 모양이고, 손등도 상대 쪽을 향합니다. ㄷ은 손끝이 수어자의 왼쪽, ㅅ은 손끝이 아래를 향한다는 <strong>방향(수향)</strong>만 다릅니다. 수어에서는 손 모양·위치·움직임·방향·표정 가운데 하나만 달라져도 뜻이 달라집니다.", "kind": "choice", "options": ["손의 움직임(수동)", "손 모양(수형)", "표정(비수지 신호)", "손끝의 방향(수향)"], "correct": 3}, {"n": 9, "section": "지문자", "title": "지문자 단어 읽기", "media": ["spell_oi"], "question": "영상은 지문자로 한 단어를 표현한 것입니다. 어떤 단어인가요? (한글로 입력)", "explain": "ㅇ → ㅗ → ㅇ → ㅣ 순서로 표현했으므로 <strong>오이</strong>입니다. 지문자는 받침까지 글자를 이루는 자모를 쓰는 순서대로 하나씩 보여 줍니다.", "kind": "short", "answer": "오이"}, {"n": 10, "section": "지숫자", "title": "지숫자 읽기 ①", "media": ["num_2"], "question": "그림의 지숫자는 몇인가요?", "explain": "검지와 중지를 펴서 손바닥이 상대 쪽을 향하게 세우면 <strong>2</strong>입니다. 한국수어의 1~4는 검지부터 차례로 손가락을 하나씩 더 폅니다.", "kind": "choice", "options": ["7", "6", "2", "3"], "correct": 2}, {"n": 11, "section": "지숫자", "title": "지숫자 읽기 ②", "media": ["num_5"], "question": "그림의 지숫자는 몇인가요?", "explain": "한국수어에서 <strong>5</strong>는 다섯 손가락을 모두 펴는 것이 아니라 <strong>엄지 하나</strong>를 펴서 옆으로 눕힙니다. 6은 5(엄지)에 1(검지)을 더해 엄지와 검지를 폅니다.", "kind": "choice", "options": ["6", "1", "5", "10"], "correct": 2}, {"n": 12, "section": "지숫자", "title": "같은 손 모양, 다른 뜻", "media": ["jamo_a"], "question": "그림의 손 모양은 지문자로 쓸 때와 지숫자로 쓸 때 각각 무엇을 나타내나요?", "explain": "검지 하나를 펴서 손바닥이 상대 쪽을 향하게 세운 모양은 지문자 <strong>ㅏ</strong>이면서 지숫자 <strong>1</strong>입니다. 검지와 중지를 편 모양도 지문자 ㅑ와 지숫자 2가 같습니다. 어느 쪽인지는 앞뒤 맥락으로 구분합니다.", "kind": "choice", "options": ["지문자 ㅏ / 지숫자 1", "지문자 ㅗ / 지숫자 1", "지문자 ㅣ / 지숫자 5", "지문자 ㅏ / 지숫자 5"], "correct": 0}, {"n": 13, "section": "기초 어휘", "title": "어휘 ①", "media": ["word_annyeong"], "question": "영상의 수어는 어떤 뜻인가요?", "explain": "주먹을 쥔 왼팔을 오른 손바닥으로 쓸어내린 다음, 두 주먹을 손등이 위로 가게 하여 가슴 앞에서 함께 내립니다. ‘잘’과 ‘머무르다’를 이어 붙인 합성어로 <strong>안녕하세요</strong>를 뜻하며, 헤어질 때의 인사로도 씁니다.", "kind": "choice", "options": ["미안합니다", "반갑습니다", "감사합니다", "안녕하세요"], "correct": 3}, {"n": 14, "section": "기초 어휘", "title": "어휘 ②", "media": ["word_gamsa"], "question": "영상의 수어는 어떤 뜻인가요?", "explain": "손바닥을 아래로 향해 편 왼손 등 위에, 손끝이 앞을 향하게 세운 오른손 날(새끼손가락 쪽)을 두 번 댑니다. <strong>감사합니다·고맙다</strong>를 뜻합니다.", "kind": "choice", "options": ["괜찮습니다", "안녕하세요", "축하합니다", "감사합니다"], "correct": 3}, {"n": 15, "section": "기초 어휘", "title": "어휘 ③", "media": ["word_ireum"], "question": "영상의 수어는 어떤 뜻인가요?", "explain": "검지와 엄지를 펴서 손끝이 왼쪽을 향하게 하고 왼쪽 가슴에 댑니다. 가슴에 단 이름표를 떠올리면 기억하기 쉽습니다. <strong>이름·성함</strong>을 뜻합니다.", "kind": "choice", "options": ["친구", "나", "생일", "이름"], "correct": 3}, {"n": 16, "section": "기초 어휘", "title": "어휘 고르기", "media": [], "question": "<strong>좋다(잘하다)</strong>를 나타낸 영상은 어느 것인가요?", "explain": "엄지를 세운 주먹을 앞뒤로 두 번 움직이면 <strong>좋다·잘하다</strong>입니다. 엄지만 세운 손 모양 자체는 지문자 ㅎ과 같으므로, 움직임까지 함께 봐야 합니다.", "kind": "image_choice", "options": ["word_annyeong", "word_ireum", "word_jota", "word_gamsa"], "correct": 2}, {"n": 17, "section": "수어 상식", "title": "한국수어의 날", "media": [], "question": "법으로 정한 ‘한국수어의 날’은 언제인가요?", "explain": "「한국수화언어법」이 제정된 2016년 2월 3일을 기념하여 <strong>매년 2월 3일</strong>을 한국수어의 날로 정했습니다(법 제17조). 10월 9일은 한글날, 11월 4일은 한글 점자의 날, 4월 20일은 장애인의 날입니다.", "kind": "choice", "options": ["4월 20일", "11월 4일", "10월 9일", "2월 3일"], "correct": 3}, {"n": 18, "section": "수어 상식", "title": "한국수어의 지위", "media": [], "question": "「한국수화언어법」 제2조는 한국수어를 대한민국 농인의 무엇이라고 정하고 있나요?", "explain": "제2조 제1항은 한국수어가 대한민국 농인의 <strong>공용어</strong>라고 밝힙니다. 제1조(목적)도 한국수어가 국어와 동등한 자격을 가진 농인의 고유한 언어임을 분명히 합니다.", "kind": "choice", "options": ["공용어", "보조 언어", "표준어", "제2 외국어"], "correct": 0}, {"n": 19, "section": "수어 상식", "title": "수어를 이루는 요소", "media": [], "question": "다음 중 수어의 뜻을 구별하는 요소(수어소)가 <strong>아닌</strong> 것은 무엇인가요?", "explain": "수어소에는 <strong>수형(손 모양)·수위(위치)·수동(움직임)·수향(방향)</strong>과 표정·고개 짓 같은 <strong>비수지 신호</strong>가 있습니다. 수어는 시각 언어이므로 소리는 뜻을 구별하지 않습니다.", "kind": "choice", "options": ["손의 위치(수위)", "소리의 높낮이", "손 모양(수형)", "손의 방향(수향)"], "correct": 1}, {"n": 20, "section": "수어 상식", "title": "평서문과 의문문", "media": [], "question": "한국수어에서 손동작이 같은 [집에 가다]와 [집에 가니?]를 구분하는 방법은 무엇인가요?", "explain": "예/아니요로 답하는 의문문은 손동작은 그대로 두고 <strong>눈썹을 올리고 눈을 크게 뜨는</strong> 등 얼굴 표정(비수지 신호)으로 나타냅니다. 표정이 문법 역할을 하는 것이 수어의 중요한 특징입니다.", "kind": "choice", "options": ["같은 동작을 두 번 반복한다", "눈썹을 올리고 눈을 크게 뜬다", "왼손으로 바꿔서 한다", "손 모양을 바꾼다"], "correct": 1}];
+const KEY = "ksl-demo-progress-v1";
+let state = {};      // n -> {pick, ok}
+let cur = 0;
+let filter = "전체";
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const $ = (id) => document.getElementById(id);
+const visible = () => DATA.filter(d => filter === "전체" || d.section === filter);
+
+function el(tag, attrs = {}, html) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function renderSections() {
+  const secs = ["전체", ...new Set(DATA.map(d => d.section))];
+  const box = $("sections"); box.innerHTML = "";
+  secs.forEach(s => {
+    const n = s === "전체" ? DATA.length : DATA.filter(d => d.section === s).length;
+    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(s === filter) }, `${s}<span class="cnt">${n}</span>`);
+    b.onclick = () => { filter = s; const v = visible(); if (!v.includes(DATA[cur])) cur = DATA.indexOf(v[0]); renderAll(); };
+    box.appendChild(b);
+  });
+}
+
+function renderDots() {
+  const box = $("dots"); box.innerHTML = "";
+  DATA.forEach((d, i) => {
+    const st = state[d.n];
+    const b = el("button", { type: "button", class: "dot" + (st ? (st.ok ? " good" : " bad") : "") + (i === cur ? " cur" : ""), "aria-label": `${d.n}번 문제` }, String(d.n));
+    b.hidden = !(filter === "전체" || d.section === filter);
+    b.onclick = () => { cur = i; renderAll(); };
+    box.appendChild(b);
+  });
+  const vals = Object.values(state);
+  $("s-done").textContent = vals.length;
+  $("s-good").textContent = vals.filter(v => v.ok).length;
+}
+
+function verdict(d, ok, picked) {
+  const box = $("verdict");
+  let head = ok ? "정답입니다" : "아쉬워요";
+  if (!ok && d.kind === "short") head += ` · 정답은 ‘${d.answer}’`;
+  if (!ok && d.kind !== "short") head += ` · 정답은 ${d.correct + 1}번`;
+  box.innerHTML = "";
+  const v = el("div", { class: "verdict " + (ok ? "good" : "bad") });
+  v.appendChild(el("div", { class: "head" }, head));
+  v.appendChild(el("p", {}, d.explain));
+  box.appendChild(v);
+}
+
+function choose(d, i) {
+  if (state[d.n]) return;
+  state[d.n] = { pick: i, ok: i === d.correct };
+  save(); renderAll();
+}
+
+function renderCard() {
+  const d = DATA[cur];
+  const card = $("card"), stage = $("stage");
+  stage.innerHTML = "";
+  card.classList.toggle("nomedia", d.media.length === 0);
+  stage.hidden = d.media.length === 0;
+  d.media.forEach((m, k) => {
+    stage.appendChild(el("img", { src: `media/${m}.webp`, alt: d.media.length > 1 ? `지문 그림 ${k + 1}` : "지문 수어", width: "480", height: "480" }));
+  });
+  $("sec").textContent = d.section;
+  $("no").textContent = `${String(d.n).padStart(2, "0")} / ${DATA.length} · ${d.title}`;
+  $("q").innerHTML = d.question;
+  const box = $("answer"); box.innerHTML = ""; $("verdict").innerHTML = "";
+  const st = state[d.n];
+
+  if (d.kind === "short") {
+    const f = el("form", { class: "short" });
+    const inp = el("input", { id: `ans-${d.n}`, type: "text", placeholder: "한글로 입력", autocomplete: "off", "aria-label": "답 입력" });
+    const btn = el("button", { class: "btn", type: "submit" }, "확인");
+    f.append(inp, btn);
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      const val = inp.value.trim();
+      if (!val || state[d.n]) return;
+      state[d.n] = { pick: val, ok: val.toLowerCase() === d.answer.toLowerCase() };
+      save(); renderAll();
+    };
+    if (st) { inp.value = st.pick; inp.disabled = true; btn.disabled = true; }
+    box.appendChild(f);
+  } else {
+    const list = el("div", { class: "opts" + (d.kind === "image_choice" ? " img" : ""), role: "group", "aria-label": "보기" });
+    d.options.forEach((o, i) => {
+      const b = el("button", { type: "button", class: "opt" });
+      const k = `<span class="k">${i + 1}</span>`;
+      b.innerHTML = d.kind === "image_choice"
+        ? `${k}<img src="media/${o}.webp" alt="보기 ${i + 1}" width="480" height="480">`
+        : `${k}<span>${o}</span>`;
+      if (st) {
+        b.disabled = true;
+        if (i === d.correct) b.classList.add("right");
+        else if (i === st.pick) b.classList.add("wrong");
+      }
+      b.onclick = () => choose(d, i);
+      list.appendChild(b);
+    });
+    box.appendChild(list);
+  }
+  if (st) verdict(d, st.ok, st.pick);
+
+  const v = visible(), pos = v.indexOf(d);
+  $("prev").disabled = pos <= 0;
+  $("next").disabled = pos >= v.length - 1;
+  $("reset").hidden = !Object.keys(state).length;
+}
+
+function renderAll() { renderSections(); renderDots(); renderCard(); }
+
+$("prev").onclick = () => { const v = visible(); const p = v.indexOf(DATA[cur]); if (p > 0) { cur = DATA.indexOf(v[p - 1]); renderAll(); } };
+$("next").onclick = () => { const v = visible(); const p = v.indexOf(DATA[cur]); if (p < v.length - 1) { cur = DATA.indexOf(v[p + 1]); renderAll(); } };
+$("reset").onclick = () => { state = {}; save(); cur = DATA.indexOf(visible()[0]); renderAll(); };
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight") $("next").click();
+  if (e.key === "ArrowLeft") $("prev").click();
+  const d = DATA[cur];
+  if (d.options && /^[1-9]$/.test(e.key) && +e.key <= d.options.length) choose(d, +e.key - 1);
+});
+renderAll();
+</script>
